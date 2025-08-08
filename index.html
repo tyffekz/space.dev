@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>space.dev</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: black;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+        video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            filter: brightness(0.85);
+        }
+
+        /* Minimalistický přehrávač */
+        .player {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 10px 18px;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(6px);
+            letter-spacing: 2px;
+        }
+        .player img {
+            width: 56px;
+            height: 56px;
+            border-radius: 6px;
+            object-fit: cover;
+        }
+        .player h1 {
+            font-size: 22px;
+            margin: 0;
+            letter-spacing: 1px;
+        }
+        .player p {
+            font-size: 18px;
+            margin: 0;
+            opacity: 0.85;
+            letter-spacing: 1px;
+        }
+        .player-info {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        /* Nový styl pro tlačítko Play/Pause */
+        .play-btn {
+            background: rgba(0, 0, 0, 0.6);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            color: white;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+        .play-btn:hover {
+            background: rgba(0, 0, 0, 0.8);
+            transform: scale(1.1);
+        }
+
+        .playing {
+            text-shadow: 0 0 15px rgba(255,255,255,1);
+        }
+
+        /* Spodní odkazy */
+        .bottom-links {
+            position: fixed;
+            bottom: 25px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            font-size: 22px;
+            letter-spacing: 2px;
+        }
+        .bottom-links a {
+            color: white;
+            text-decoration: none;
+            transition: text-shadow 0.3s ease, transform 0.2s;
+        }
+        .bottom-links a:hover {
+            text-shadow: 0 0 15px rgba(255,255,255,1);
+            transform: scale(1.08);
+        }
+
+        /* Levý panel */
+        .side-panel {
+            position: fixed;
+            top: 50%;
+            left: -220px; /* zasunuté tak, aby byla vidět jen šipka */
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            padding: 6px 10px;
+            border-radius: 22px;
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: left 0.4s ease;
+            font-size: 18px;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+        .side-panel.open {
+            left: 10px;
+        }
+        .static-text {
+            color: white;
+            opacity: 0.85;
+        }
+        .blinking-text {
+            background: linear-gradient(90deg, red, blue, red);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% 200%;
+            animation: gradientBlink 2s ease-in-out infinite;
+            font-weight: bold;
+        }
+        @keyframes gradientBlink {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        .heart {
+            font-size: 16px;
+            color: red;
+        }
+        .toggle-btn {
+            background: none;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            font-size: 14px;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 4px;
+            z-index: 10;
+        }
+        .toggle-btn:hover {
+            border-color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Video -->
+    <video autoplay loop muted playsinline>
+        <source src="video_fixed.mp4" type="video/mp4">
+        Váš prohlížeč nepodporuje video tag.
+    </video>
+
+    <!-- Levý panel -->
+    <div class="side-panel" id="sidePanel">
+        <span class="static-text">made by</span>
+        <span class="blinking-text"> lukaaas1337</span>
+        <span class="heart">❤️</span>
+        <button class="toggle-btn" id="toggleBtn">❯</button>
+    </div>
+
+    <!-- Minimalistický hudební přehrávač -->
+    <div class="player" id="playerBox">
+        <img src="cover.jpg" alt="Cover">
+        <div class="player-info">
+            <h1>blue franko</h1>
+            <p>sem tam</p>
+        </div>
+        <button class="play-btn" id="playBtn">&#9654;</button>
+    </div>
+
+    <!-- Audio -->
+    <audio id="audioPlayer">
+        <source src="bluefranco.mp3" type="audio/mpeg">
+        Váš prohlížeč nepodporuje audio tag.
+    </audio>
+
+    <!-- Spodní odkazy -->
+    <div class="bottom-links">
+        <a href="https://steamcommunity.com/id/lukasss1312/" target="_blank">steam</a>
+        <a href="https://www.youtube.com/@sippinpromethazine1" target="_blank">youtube</a>
+        <a href="#">soon</a>
+    </div>
+
+    <script>
+        // Audio přehrávač
+        const audio = document.getElementById('audioPlayer');
+        const playBtn = document.getElementById('playBtn');
+        const playerBox = document.getElementById('playerBox');
+
+        playBtn.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play();
+                playBtn.innerHTML = '&#10073;&#10073;'; // pause symbol
+                playerBox.classList.add('playing');
+            } else {
+                audio.pause();
+                playBtn.innerHTML = '&#9654;'; // play symbol
+                playerBox.classList.remove('playing');
+            }
+        });
+
+        // Levý panel toggle
+        const sidePanel = document.getElementById('sidePanel');
+        const toggleBtn = document.getElementById('toggleBtn');
+
+        toggleBtn.addEventListener('click', () => {
+            sidePanel.classList.toggle('open');
+            toggleBtn.textContent = sidePanel.classList.contains('open') ? '❮' : '❯';
+        });
+    </script>
+</body>
+</html>
